@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>অষ্টম শ্রেণি গণিত - ৫০টি মিক্সড MCQ</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap');
+  
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  body {
+    font-family: 'Noto Sans Bengali', sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #e2e8f0;
+    line-height: 1.6;
+    padding: 20px;
+    min-height: 100vh;
+  }
+  
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  
+  header {
+    text-align: center;
+    padding: 30px 20px;
+    background: rgba(15, 23, 42, 0.8);
+    border-radius: 16px;
+    margin-bottom: 30px;
+    border: 1px solid #334155;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  }
+  
+  h1 {
+    font-size: 1.8rem;
+    color: #38bdf8;
+    margin-bottom: 8px;
+  }
+  
+  .subtitle {
+    color: #94a3b8;
+    font-size: 1rem;
+  }
+  
+  .progress {
+    margin-top: 15px;
+    font-size: 0.95rem;
+    color: #64748b;
+  }
+  
+  .question-card {
+    background: #1e293b;
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-bottom: 20px;
+    border: 1px solid #334155;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  }
+  
+  .question-card:hover {
+    border-color: #38bdf8;
+    transform: translateY(-2px);
+  }
+  
+  .q-number {
+    display: inline-block;
+    background: #0ea5e9;
+    color: #0f172a;
+    font-weight: 700;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 32px;
+    margin-right: 10px;
+    font-size: 0.95rem;
+  }
+  
+  .question-text {
+    font-size: 1.15rem;
+    font-weight: 500;
+    margin-bottom: 16px;
+    color: #f1f5f9;
+  }
+  
+  .options {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  
+  .option {
+    background: #0f172a;
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1px solid #334155;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 1.05rem;
+  }
+  
+  .option:hover {
+    background: #1e293b;
+    border-color: #64748b;
+  }
+  
+  .option.selected {
+    background: #0c4a6e;
+    border-color: #0ea5e9;
+  }
+  
+  .option.correct {
+    background: #064e3b;
+    border-color: #10b981;
+  }
+  
+  .option.wrong {
+    background: #7f1d1d;
+    border-color: #ef4444;
+  }
+  
+  .btn-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  
+  button {
+    font-family: inherit;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+  }
+  
+  .btn-answer {
+    background: #0ea5e9;
+    color: #0f172a;
+  }
+  
+  .btn-answer:hover {
+    background: #38bdf8;
+  }
+  
+  .btn-reset {
+    background: #475569;
+    color: white;
+  }
+  
+  .btn-reset:hover {
+    background: #64748b;
+  }
+  
+  .answer-box {
+    display: none;
+    margin-top: 16px;
+    padding: 16px;
+    background: #0f172a;
+    border-radius: 10px;
+    border-left: 4px solid #10b981;
+  }
+  
+  .answer-box.show {
+    display: block;
+    animation: fadeIn 0.3s ease;
+  }
+  
+  .correct-ans {
+    color: #34d399;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+  }
+  
+  .explanation {
+    color: #cbd5e1;
+    font-size: 0.98rem;
+  }
+  
+  .chapter-tag {
+    display: inline-block;
+    background: #312e81;
+    color: #a5b4fc;
+    font-size: 0.75rem;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+  }
+  
+  footer {
+    text-align: center;
+    margin-top: 40px;
+    padding: 20px;
+    color: #64748b;
+    font-size: 0.9rem;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  @media (max-width: 600px) {
+    h1 { font-size: 1.4rem; }
+    .question-text { font-size: 1.05rem; }
+    .option { font-size: 0.98rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>অষ্টম শ্রেণি গণিত</h1>
+    <div class="subtitle">৫০টি মিক্সড বহুনির্বাচনী প্রশ্ন (সব অধ্যায় থেকে)</div>
+    <div class="progress">উত্তর দেখতে বাটনে ক্লিক করুন • GitHub-এর জন্য তৈরি</div>
+  </header>
+
+  <div id="quiz-container"></div>
+
+  <footer>
+    অষ্টম শ্রেণি গণিত • সম্পূর্ণ বইয়ের সাজেশন থেকে সংকলিত<br>
+    উত্তর ও ব্যাখ্যা সহ • GitHub Ready
+  </footer>
+</div>
+
+<script>
+const questions = [
+  // ========== অধ্যায় ১: প্যাটার্ন ==========
+  {
+    chapter: "প্যাটার্ন",
+    q: "১ থেকে ৮ পর্যন্ত মৌলিক সংখ্যা কয়টি?",
+    options: ["৩", "৪", "৫", "৬"],
+    answer: 1,
+    exp: "মৌলিক সংখ্যা: ২, ৩, ৫, ৭ → মোট ৪টি।"
+  },
+  {
+    chapter: "প্যাটার্ন",
+    q: "২০, ৪৩ এর পরবর্তী মৌলিক সংখ্যা কোনটি?",
+    options: ["৪৫", "৪৭", "৪৯", "৫৩"],
+    answer: 1,
+    exp: "৪৩-এর পরবর্তী মৌলিক সংখ্যা হলো ৪৭।"
+  },
+  {
+    chapter: "প্যাটার্ন",
+    q: "৫, ৮, ১১, ১৪, ১৭, ২০… সারিটির পরবর্তী সংখ্যা কত?",
+    options: ["২৩", "২৪", "২৫", "২৬"],
+    answer: 0,
+    exp: "প্রতিবার ৩ করে বাড়ছে। ২০ + ৩ = ২৩।"
+  },
+  {
+    chapter: "প্যাটার্ন",
+    q: "নিচের কোনটি ফিবোনাচ্চি সংখ্যার প্যাটার্ন?",
+    options: ["০, ১, ১, ২, ৩", "০, ০, ১, ২", "০, ১, ২, ৩", "০, ২, ৪, ৬"],
+    answer: 0,
+    exp: "ফিবোনাচ্চি সিরিজ: প্রতিটি সংখ্যা আগের দুটির যোগফল।"
+  },
+  {
+    chapter: "প্যাটার্ন",
+    q: "১ থেকে ৫০ পর্যন্ত বিজোড় স্বাভাবিক সংখ্যার সমষ্টি কত?",
+    options: ["৬২৫", "১২২৫", "২৫০০", "২"],
+    answer: 0,
+    exp: "বিজোড় সংখ্যা ১ থেকে ৪৯ পর্যন্ত ২৫টি। সমষ্টি = ২৫² = ৬২৫।"
+  },
+
+  // ========== অধ্যায় ২: মুনাফা ==========
+  {
+    chapter: "মুনাফা",
+    q: "প্রতি হালি ডিমের ক্রয়মূল্য ২৮ টাকা ও বিক্রয়মূল্য ৩২ টাকা। প্রতি হালির লাভ কত টাকা?",
+    options: ["৮", "৬", "৫", "৪"],
+    answer: 3,
+    exp: "লাভ = ৩২ - ২৮ = ৪ টাকা।"
+  },
+  {
+    chapter: "মুনাফা",
+    q: "প্রতি হালি ডিমের শতকরা লাভ কত?",
+    options: ["১৪.২৮%", "১৫.২৯%", "১৬.২৫%", "১৬.২৮%"],
+    answer: 0,
+    exp: "লাভ% = (৪/২৮)×১০০ ≈ ১৪.২৮%।"
+  },
+  {
+    chapter: "মুনাফা",
+    q: "সরল মুনাফার সূত্র কোনটি?",
+    options: ["I = Pn/r", "I = Pr/n", "I = Pn", "I = Prn"],
+    answer: 3,
+    exp: "সরল মুনাফা I = P × r × n (যেখানে r দশমিক বা ভগ্নাংশে)।"
+  },
+  {
+    chapter: "মুনাফা",
+    q: "বার্ষিক ১২% হারে কত টাকার দৈনিক মুনাফা হয় ১ টাকা?",
+    options: ["৩০০০", "৪০০০", "৫০০০", "৬০০০"],
+    answer: 0,
+    exp: "৩৬৫ দিনে ১২% = ১ টাকা → মূলধন ≈ ৩০০০ টাকা।"
+  },
+  {
+    chapter: "মুনাফা",
+    q: "বার্ষিক ১০% সরল মুনাফায় ১০,০০০ টাকার ৫ বছরের সরল মুনাফা কত?",
+    options: ["৫০০০", "৪০০০", "৬০০০", "৩০০০"],
+    answer: 0,
+    exp: "I = ১০০০০ × ০.১০ × ৫ = ৫০০০ টাকা।"
+  },
+
+  // ========== পরিমাপ ==========
+  {
+    chapter: "পরিমাপ",
+    q: "যেকোনো গণনায় বা পরিমাপে কী প্রয়োজন?",
+    options: ["একক", "গুণন", "লিটার", "মিটার"],
+    answer: 0,
+    exp: "পরিমাপের জন্য একক অপরিহার্য।"
+  },
+  {
+    chapter: "পরিমাপ",
+    q: "একটি সোনার বারের দৈর্ঘ্য, প্রস্থ, উচ্চতা যথাক্রমে ৫ সেমি, ২ সেমি, ১ সেমি হলে বারটির সমআয়তন পানির ওজন কত গ্রাম?",
+    options: ["৮", "১০", "১২", "১৫"],
+    answer: 1,
+    exp: "আয়তন = ৫×২×১ = ১০ ঘনসেমি → ১০ গ্রাম (পানির ঘনত্ব ১)।"
+  },
+  {
+    chapter: "পরিমাপ",
+    q: "একটি ছোট বাক্সের দৈর্ঘ্য ১৫ সেমি, প্রস্থ ৭ সেমি ও উচ্চতা ৫ সেমি হলে আয়তন কত?",
+    options: ["২৭", "৩৫", "৫২৫", "৬২৫"],
+    answer: 2,
+    exp: "আয়তন = ১৫×৭×৫ = ৫২৫ ঘনসেমি।"
+  },
+  {
+    chapter: "পরিমাপ",
+    q: "কোনো চৌবাচ্চার দৈর্ঘ্য ১ মিটার, প্রস্থ ৮০ সেমি ও উচ্চতা ৬০ সেমি হলে চৌবাচ্চার আয়তন?",
+    options: ["৪৮০০০০ ঘনমিটার", "৪৮০০০ ঘনমিটার", "৪৮০০০০ ঘনসেমি", "৪৮০০০ ঘনসেমি"],
+    answer: 2,
+    exp: "১০০×৮০×৬০ = ৪৮০০০০ ঘনসেমি।"
+  },
+  {
+    chapter: "পরিমাপ",
+    q: "২ ঘনমিটার = কত লিটার?",
+    options: ["২০০০", "১০০০", "৫০০", "১০০"],
+    answer: 0,
+    exp: "১ ঘনমিটার = ১০০০ লিটার → ২ ঘনমিটার = ২০০০ লিটার।"
+  },
+
+  // ========== অধ্যায় ৪: বীজগণিতীয় সূত্রাবলি ==========
+  {
+    chapter: "বীজগণিতীয় সূত্রাবলি",
+    q: "x = ৭ হলে x³ + ৬x² + ১২x + ১ এর মান কত?",
+    options: ["২৪৩", "৪২২", "৬২২", "৭২২"],
+    answer: 3,
+    exp: "(x+২)³ = x³+৬x²+১২x+৮ → মান = ৯³ - ৭ = ৭২৯-৭ = ৭২২।"
+  },
+  {
+    chapter: "বীজগণিতীয় সূত্রাবলি",
+    q: "p + q = ৩, pq = ২ হলে p³ + q³ এর মান কত?",
+    options: ["৯", "১৮", "২৭", "৪৫"],
+    answer: 0,
+    exp: "p³+q³ = (p+q){(p+q)²-৩pq} = ৩(৯-৬) = ৯।"
+  },
+  {
+    chapter: "বীজগণিতীয় সূত্রাবলি",
+    q: "a³ + b³ এর মান নিচের কোনটি?",
+    options: ["(a+b)(a²-ab+b²)", "(a-b)(a²+ab+b²)", "(a+b)³+৩ab(a+b)", "(a-b)(a²-ab+b²)"],
+    answer: 0,
+    exp: "মানক সূত্র: a³+b³ = (a+b)(a²-ab+b²)।"
+  },
+  {
+    chapter: "বীজগণিতীয় সূত্রাবলি",
+    q: "a - b = ৪ এবং ab = ০ হলে a³ - b³ এর মান কত?",
+    options: ["৪", "৬৪", "১৬", "৭৬"],
+    answer: 1,
+    exp: "a=৪, b=০ হলে a³-b³ = ৬৪।"
+  },
+  {
+    chapter: "বীজগণিতীয় সূত্রাবলি",
+    q: "x + y = ৫ এবং x - y = ৩ হলে x² + y² এর মান কত?",
+    options: ["১৫", "১৬", "১৭", "১৮"],
+    answer: 2,
+    exp: "(x+y)² + (x-y)² = ২(x²+y²) → ২৫+৯=৩৪ → x²+y²=১৭।"
+  },
+  {
+    chapter: "বীজগণিতীয় সূত্রাবলি",
+    q: "x + ১/x = ২ হলে (x + ১/x)² এর মান কত?",
+    options: ["০", "১", "২", "৪"],
+    answer: 3,
+    exp: "সরাসরি বর্গ করলে ৪।"
+  },
+  {
+    chapter: "বীজগণিতীয় সূত্রাবলি",
+    q: "p + q = ৭ এবং pq = ৯ হলে p² + q² এর মান কত?",
+    options: ["৬৭", "৪০", "৩১", "১৩"],
+    answer: 2,
+    exp: "p²+q² = (p+q)² - ২pq = ৪৯ - ১৮ = ৩১।"
+  },
+
+  // ========== অধ্যায় ৫: বীজগণিতীয় ভগ্নাংশ ==========
+  {
+    chapter: "বীজগণিতীয় ভগ্নাংশ",
+    q: "a²/ab × b²/bc × c²/ca = কত?",
+    options: ["a²b²c²", "১/(a²b²c²)", "১", "a⁴b⁴c²"],
+    answer: 2,
+    exp: "সব বাতিল হয়ে ১ হয়।"
+  },
+  {
+    chapter: "বীজগণিতীয় ভগ্নাংশ",
+    q: "a²/b × b/c × c/a = কত?",
+    options: ["১", "a", "(a-১)/(a+১)", "a²"],
+    answer: 0,
+    exp: "সব কেটে যায় → ১।"
+  },
+  {
+    chapter: "বীজগণিতীয় ভগ্নাংশ",
+    q: "(x² - y²) / (x³ + y³) × (x³ - y³) / (x - y) = কত?",
+    options: ["x² - xy + y²", "x + y", "x² + xy + y²", "x - y"],
+    answer: 0,
+    exp: "সরলীকরণে x² - xy + y² পাওয়া যায়।"
+  },
+  {
+    chapter: "বীজগণিতীয় ভগ্নাংশ",
+    q: "(a² - ab + b²)/(a² + ab + b²) ÷ (a - b)²/(a² - b²) এর মান নিচের কোনটি?",
+    options: ["(a³-b³)/(a³+b³)", "(a³+b³)/(a³-b³)", "a-b", "(a-b)²"],
+    answer: 0,
+    exp: "সরলীকরণে (a³-b³)/(a³+b³) পাওয়া যায়।"
+  },
+  {
+    chapter: "বীজগণিতীয় ভগ্নাংশ",
+    q: "x/y × y/z × z/x = কত?",
+    options: ["১", "xyz", "x/z", "y/x"],
+    answer: 0,
+    exp: "সব কেটে যায় → ১।"
+  },
+
+  // ========== অধ্যায় ৬: সরল সমীকরণ ==========
+  {
+    chapter: "সরল সমীকরণ",
+    q: "x + ২y = ৬ এবং x - ৩y = ১ হলে x/y এর মান নিচের কোনটি?",
+    options: ["১/৪", "১/২", "৪", "৫"],
+    answer: 2,
+    exp: "সমাধান করে x=৪, y=১ পাওয়া যায়।"
+  },
+  {
+    chapter: "সরল সমীকরণ",
+    q: "২x + y = ৫ এবং ২y = ৬ হলে (x,y) এর মান নিচের কোনটি?",
+    options: ["(১,৩)", "(৩,১)", "(৩/২,২)", "(২,৩/২)"],
+    answer: 0,
+    exp: "y=৩, ২x+৩=৫ → x=১।"
+  },
+  {
+    chapter: "সরল সমীকরণ",
+    q: "২x - y = ৫, x - y = ২ সমীকরণ জোড়ের x এর মান কত?",
+    options: ["১", "৩", "৫", "৭"],
+    answer: 1,
+    exp: "বিয়োগ করে x=৩ পাওয়া যায়।"
+  },
+  {
+    chapter: "সরল সমীকরণ",
+    q: "x + ২y = ৯, ২x - y = ৩ হলে (x,y) = কত?",
+    options: ["(১,১)", "(২,২)", "(৩,৩)", "(৩,২)"],
+    answer: 3,
+    exp: "সমাধান: x=৩, y=২।"
+  },
+  {
+    chapter: "সরল সমীকরণ",
+    q: "২x + ৫y = ১৬ এবং x - ২y = -১ সমীকরণদ্বয়ের সমাধান কোনটি?",
+    options: ["(৮,০)", "(৩,২)", "(১,২)", "(১/২,৩)"],
+    answer: 1,
+    exp: "সমাধান করে x=৩, y=২ পাওয়া যায়।"
+  },
+
+  // ========== অধ্যায় ৭: সেট ==========
+  {
+    chapter: "সেট",
+    q: "A = {৩,৫,৭,৯}, B = {x∈N : x, ৩ এর গুণিতক} হলে (A-B) এর মান কোনটি?",
+    options: ["{৫,৭}", "{৫,৯}", "{৭,৯}", "{৩,৯}"],
+    answer: 0,
+    exp: "A থেকে ৩-এর গুণিতক বাদ দিলে {৫,৭} থাকে।"
+  },
+  {
+    chapter: "সেট",
+    q: "P = {১,২,৩,৪} এর উপসেট কয়টি?",
+    options: ["৪", "৮", "১৫", "১৬"],
+    answer: 3,
+    exp: "nটি উপাদানের উপসেট ২ⁿ = ১৬টি।"
+  },
+  {
+    chapter: "সেট",
+    q: "B = {a,b,c,d} হলে B এর উপসেট কয়টি?",
+    options: ["৪", "৮", "১৫", "১৬"],
+    answer: 3,
+    exp: "২⁴ = ১৬টি উপসেট।"
+  },
+  {
+    chapter: "সেট",
+    q: "যদি U = {a,b,c,d} এবং X = {b,d} হয় তবে X' = কত?",
+    options: ["{a,b,c,d}", "{a,b,c}", "{a,c}", "{b,d}"],
+    answer: 2,
+    exp: "X এর সম্পূরক = {a,c}।"
+  },
+  {
+    chapter: "সেট",
+    q: "P = {১,২,৩}, Q = ∅ হলে P∪Q = ?",
+    options: ["∅", "১,২,৩", "{১,২,৩}", "{১,২,৩,∅}"],
+    answer: 2,
+    exp: "যেকোনো সেটের সাথে শূন্য সেটের ইউনিয়ন সেটটি নিজেই।"
+  },
+  {
+    chapter: "সেট",
+    q: "A = {৩,৪}, B = { } হলে A∪B = কত?",
+    options: ["{৩,৪}", "{৪}", "{৩}", "{ }"],
+    answer: 0,
+    exp: "শূন্য সেটের সাথে ইউনিয়ন = A নিজেই।"
+  },
+
+  // ========== অধ্যায় ৮: চতুর্ভুজ ==========
+  {
+    chapter: "চতুর্ভুজ",
+    q: "নিচের কোন ক্ষেত্রটির কর্ণদ্বয় পরস্পর সমান?",
+    options: ["সামন্তরিক", "আয়ত", "রম্বস", "ট্রাপিজিয়াম"],
+    answer: 1,
+    exp: "আয়তক্ষেত্রের কর্ণদ্বয় সমান ও সমদ্বিখণ্ডিত।"
+  },
+  {
+    chapter: "চতুর্ভুজ",
+    q: "চিত্রে ∠BAD = ৬০° হলে, ∠ADC = কত?",
+    options: ["১২০°", "১৮০°", "১০০°", "৯০°"],
+    answer: 0,
+    exp: "সামন্তরিক/রম্বসে বিপরীত কোণ সমান, পরপর কোণের সমষ্টি ১৮০° → ১২০°।"
+  },
+  {
+    chapter: "চতুর্ভুজ",
+    q: "√৫ মিটার ধারবিশিষ্ট ঘনকের সমগ্র পৃষ্ঠের ক্ষেত্রফল কত বর্গমিটার?",
+    options: ["৫", "৩০", "২০", "১৫০"],
+    answer: 1,
+    exp: "৬a² = ৬×৫ = ৩০ বর্গমিটার।"
+  },
+  {
+    chapter: "চতুর্ভুজ",
+    q: "ABCD সামন্তরিক হলে ∠B + ∠D = কত?",
+    options: ["২৪০°", "১৮০°", "৩০০°", "৯০°"],
+    answer: 1,
+    exp: "সামন্তরিকের বিপরীত কোণ সমান এবং পরপর কোণের সমষ্টি ১৮০°।"
+  },
+  {
+    chapter: "চতুর্ভুজ",
+    q: "কোনো চতুর্ভুজের চারটি বাহু সমান এবং কর্ণদ্বয় অসমান হলে, চতুর্ভুজটিকে কী বলে?",
+    options: ["বর্গ", "আয়ত", "রম্বস", "ট্রাপিজিয়াম"],
+    answer: 2,
+    exp: "চার বাহু সমান কিন্তু কোণ ৯০° নয় → রম্বস।"
+  },
+
+  // ========== অধ্যায় ৯: পিথাগোরাস ==========
+  {
+    chapter: "পিথাগোরাসের উপপাদ্য",
+    q: "ABC ত্রিভুজের ক্ষেত্রফল কত? (বাহু ৬, ৮, ১০)",
+    options: ["২৪ বর্গ সেমি", "৩৬ বর্গ সেমি", "৪৮ বর্গ সেমি", "৬০ বর্গ সেমি"],
+    answer: 0,
+    exp: "৩-৪-৫ ত্রিভুজের ২ গুণ → ক্ষেত্রফল = (৬×৮)/২ = ২৪।"
+  },
+  {
+    chapter: "পিথাগোরাসের উপপাদ্য",
+    q: "একটি ত্রিভুজের বাহুত্রয়ের অনুপাত x : x : x√২ হলে, এর বৃহত্তম কোণটির মান কত?",
+    options: ["৮০°", "৩৬°", "৯০°", "১২০°"],
+    answer: 2,
+    exp: "x² + x² = (x√২)² → সমকোণী ত্রিভুজ, বৃহত্তম কোণ ৯০°।"
+  },
+  {
+    chapter: "পিথাগোরাসের উপপাদ্য",
+    q: "বর্গাকার বাগানের ক্ষেত্রফল ১৬০০ বর্গমিটার হলে এর একটি কোণের দৈর্ঘ্য কত?",
+    options: ["৪০ মি", "৪০√২ মি", "৮০ মি", "৮০√২ মি"],
+    answer: 1,
+    exp: "বাহু ৪০ মি → কর্ণ = ৪০√২ মি।"
+  },
+  {
+    chapter: "পিথাগোরাসের উপপাদ্য",
+    q: "কোন তিনটি বাহুর দৈর্ঘ্য দ্বারা সমকোণী ত্রিভুজ আঁকা সম্ভব?",
+    options: ["৬ সেমি, ৮ সেমি, ৯ সেমি", "৬ সেমি, ৭ সেমি, ৮ সেমি", "৫ সেমি, ১১ সেমি, ১২ সেমি", "৫ সেমি, ১২ সেমি, ১৩ সেমি"],
+    answer: 3,
+    exp: "৫²+১২²=১৩² → পিথাগোরিয়ান ট্রিপল।"
+  },
+  {
+    chapter: "পিথাগোরাসের উপপাদ্য",
+    q: "চিত্রে AB ⊥ BC, BC = ৩ সেমি এবং AC = ৫ সেমি হলে AB এর মান নিচের কোনটি?",
+    options: ["২ সেমি", "৩ সেমি", "৪ সেমি", "৬ সেমি"],
+    answer: 2,
+    exp: "AB = √(৫²-৩²) = √১৬ = ৪ সেমি।"
+  },
+
+  // ========== অধ্যায় ১০: বৃত্ত ==========
+  {
+    chapter: "বৃত্ত",
+    q: "চিত্রে AB এর দৈর্ঘ্য কত সেমি? (ব্যাসার্ধ ১০, কেন্দ্র থেকে ৬)",
+    options: ["৪ সেমি", "৬ সেমি", "১৬ সেমি", "২০ সেমি"],
+    answer: 2,
+    exp: "অর্ধেক জ্যা = √(১০²-৬²)=৮ → পুরো জ্যা ১৬ সেমি।"
+  },
+  {
+    chapter: "বৃত্ত",
+    q: "বৃত্তের সম্পূর্ণ দৈর্ঘ্যকে কী বলে?",
+    options: ["জ্যা", "ব্যাস", "চাপ", "পরিধি"],
+    answer: 3,
+    exp: "বৃত্তের সম্পূর্ণ সীমারেখাকে পরিধি বলে।"
+  },
+  {
+    chapter: "বৃত্ত",
+    q: "একটি সরলরেখা একটি বৃত্তকে কয়টি চাপে বিভক্ত করে?",
+    options: ["১", "২", "৩", "৪"],
+    answer: 1,
+    exp: "একটি সরলরেখা বৃত্তকে দুইটি চাপে ভাগ করে।"
+  },
+  {
+    chapter: "বৃত্ত",
+    q: "O কেন্দ্রবিশিষ্ট বৃত্তে বিন্দু AB-এর মধ্যবিন্দু হলে ∠ODB = কত?",
+    options: ["৪৫°", "৬০°", "৯০°", "১৮০°"],
+    answer: 2,
+    exp: "কেন্দ্র থেকে জ্যায়ের উপর লম্ব জ্যাকে সমদ্বিখণ্ডিত করে → ৯০°।"
+  },
+  {
+    chapter: "বৃত্ত",
+    q: "বৃত্তের পরিধি কত সেমি? (ব্যাসার্ধ ১৪ সেমি)",
+    options: ["৪৪", "৮৮", "১৭৬", "৬১৬"],
+    answer: 1,
+    exp: "২πr = ২×২২/৭×১৪ = ৮৮ সেমি।"
+  },
+
+  // ========== অধ্যায় ১১: তথ্য ও উপাত্ত ==========
+  {
+    chapter: "তথ্য ও উপাত্ত",
+    q: "কোনো উপাত্তের সর্বোচ্চ মান ৮০, সর্বনিম্ন মান ৪০ এবং শ্রেণিব্যাপ্তি ৫ হলে, শ্রেণিসংখ্যা কত?",
+    options: ["৮", "৯", "১০", "১২"],
+    answer: 0,
+    exp: "পরিসর = ৪০, শ্রেণিসংখ্যা = ৪০/৫ = ৮।"
+  },
+  {
+    chapter: "তথ্য ও উপাত্ত",
+    q: "বৃত্তের কেন্দ্রে সৃষ্ট কোণের পরিমাণ কত ডিগ্রি?",
+    options: ["০°", "৯০°", "১৮০°", "৩৬০°"],
+    answer: 3,
+    exp: "সম্পূর্ণ বৃত্ত = ৩৬০°।"
+  },
+  {
+    chapter: "তথ্য ও উপাত্ত",
+    q: "উপাত্তের পরিসরের সূত্র কোনটি?",
+    options: ["(উপাত্তের সর্বোচ্চ মান - সর্বনিম্ন মান)", "(উপাত্তের সর্বোচ্চ মান + সর্বনিম্ন মান)", "(উপাত্তের সর্বোচ্চ মান - সর্বনিম্ন মান) + ১", "(উপাত্তের সর্বোচ্চ মান - সর্বনিম্ন মান) - ১"],
+    answer: 0,
+    exp: "পরিসর = সর্বোচ্চ মান - সর্বনিম্ন মান।"
+  },
+  {
+    chapter: "তথ্য ও উপাত্ত",
+    q: "২, ৩, ৫, ০, ৩, ৪, ৮, ১, ৬, ৯, ০ সংখ্যাগুলোর গড় আনুমানিক কত?",
+    options: ["৩.৭৩", "৪.৫", "৫", "২.৮"],
+    answer: 0,
+    exp: "যোগফল ৪১ ÷ ১১ ≈ ৩.৭৩।"
+  },
+  {
+    chapter: "তথ্য ও উপাত্ত",
+    q: "কোনো উপাত্তের সর্বোচ্চ মান ৯৫, সর্বনিম্ন মান ৭০ এবং শ্রেণিব্যাপ্তি ৫ হলে শ্রেণিসংখ্যা কত?",
+    options: ["৫", "৬", "৭", "১০"],
+    answer: 0,
+    exp: "পরিসর ২৫ → ২৫/৫ = ৫টি শ্রেণি।"
+  }
+];
+
+// Render questions
+const container = document.getElementById('quiz-container');
+
+questions.forEach((item, index) => {
+  const card = document.createElement('div');
+  card.className = 'question-card';
+  card.innerHTML = `
+    <div class="chapter-tag">${item.chapter}</div>
+    <div class="question-text">
+      <span class="q-number">${index + 1}</span>
+      ${item.q}
+    </div>
+    <div class="options" id="options-${index}">
+      ${item.options.map((opt, i) => `
+        <div class="option" data-index="${i}" onclick="selectOption(${index}, ${i})">
+          ${['ক', 'খ', 'গ', 'ঘ'][i]}) ${opt}
+        </div>
+      `).join('')}
+    </div>
+    <div class="btn-group">
+      <button class="btn-answer" onclick="showAnswer(${index})">উত্তর দেখুন</button>
+      <button class="btn-reset" onclick="resetQuestion(${index})">রিসেট</button>
+    </div>
+    <div class="answer-box" id="answer-${index}">
+      <div class="correct-ans">সঠিক উত্তর: ${['ক', 'খ', 'গ', 'ঘ'][item.answer]}) ${item.options[item.answer]}</div>
+      <div class="explanation"><strong>ব্যাখ্যা:</strong> ${item.exp}</div>
+    </div>
+  `;
+  container.appendChild(card);
+});
+
+function selectOption(qIndex, optIndex) {
+  const options = document.querySelectorAll(`#options-${qIndex} .option`);
+  options.forEach(o => o.classList.remove('selected'));
+  options[optIndex].classList.add('selected');
+}
+
+function showAnswer(qIndex) {
+  const box = document.getElementById(`answer-${qIndex}`);
+  box.classList.add('show');
+  
+  const options = document.querySelectorAll(`#options-${qIndex} .option`);
+  const correct = questions[qIndex].answer;
+  
+  options.forEach((opt, i) => {
+    opt.classList.remove('selected', 'correct', 'wrong');
+    if (i === correct) {
+      opt.classList.add('correct');
+    }
+  });
+}
+
+function resetQuestion(qIndex) {
+  const box = document.getElementById(`answer-${qIndex}`);
+  box.classList.remove('show');
+  
+  const options = document.querySelectorAll(`#options-${qIndex} .option`);
+  options.forEach(o => o.classList.remove('selected', 'correct', 'wrong'));
+}
+</script>
+</body>
+</html>
